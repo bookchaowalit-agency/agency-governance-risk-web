@@ -30,12 +30,12 @@ Vendored `app/design-floor/tokens.css` (header `css-vars` 1.0.0, แก้ไม
 
 | Token | ค่า | หมายเหตุ |
 |---|---|---|
-| `--color-bg` | `#f2edde` | folio paper |
-| `--color-surface` | `#e4ddcb` | panel |
-| `--color-fg` | `#242a2d` | ink |
-| `--color-fg-muted` | `#5b5f59` | เดิม `#60645e` ได้ 4.45:1 บน panel ปรับเป็น 4.81:1 |
+| `--color-bg` | `#f4f5f3` | boardroom white (2026-12-11: เดิม `#f2edde` ครีม ซ้ำกับ investment/legal) |
+| `--color-surface` | `#e6e9e6` | panel |
+| `--color-fg` | `#22292d` | ink 13.5:1 |
+| `--color-fg-muted` | `#565d60` | 6.1:1 บนพื้น, 5.5:1 บน panel |
 | `--color-accent` / `--color-focus` | `#a96824` | amber mark ใช้เป็นเส้นและ focus ring (3.3–3.8:1 ผ่านเกณฑ์ non-text 3:1) ห้ามใช้เป็นสีตัวอักษรเล็ก |
-| `--color-border` | `#bcb8aa` | rule line |
+| `--color-border` | `#c3c8c6` | rule line |
 | `--font-sans` / `--font-serif` | Noto Sans Thai / Noto Serif Thai ผ่าน `next/font/local` | |
 | `--font-mono` | SFMono / Consolas / Liberation Mono / DejaVu Sans Mono แล้วต่อด้วย Noto Sans Thai | ป้าย mono ที่มีภาษาไทยจะแสดงด้วย Noto ไม่ตกไปใช้ฟอนต์ของ OS |
 
@@ -51,3 +51,15 @@ Display heading เลิกใช้ tracking ติดลบกับข้อ
 - หัวเอกสาร: `BOARD PAPER / REV`, promise (h1), thesis, ตาราง particulars สำหรับใคร / เริ่มจาก / สถานะ, CTA และลิงก์ service page
 - วาระมีเลขใหญ่และเส้นขอบซ้าย: 1 problem, 2 offer (`#offer`: offerDetail, artifact เป็น `EXHIBIT A`, asset และ fit เป็นหมายเหตุ), 3 scope เป็น `RESOLUTION 3.1–3.4`, 4 FlowDiagram (`#flow`), 5 readiness (`#readiness`)
 - Footer แบบปิดรายงานการประชุม: เส้นคู่ `END OF PAPER` แล้ว footer เดิม
+
+## Identity (รอบ 2, 2026-12-11)
+
+แยกออกจาก investment และ legal (เดิมกระดาษครีม + serif + เส้นบางเหมือนกัน): เว็บนี้เป็นห้องประชุมบอร์ด ไม่ใช่แฟ้มกระดาษ ไฟล์ `app/identity.css` (โหลดท้ายสุด) และ `components/identity.tsx`
+
+- พื้นขาวอมเทาเย็น `#f4f5f3`, แถบหัวและ footer สีถ่าน `#293035` เต็มความกว้าง, คอลัมน์ AGENDA เป็นแผงสีถ่าน เลขวาระเป็นวงกลมอำพัน
+- ตัวอักษร: หัวข้อใช้ Noto Sans Thai แบบแคบ (`font-stretch` 80–82%, ประกาศช่วง width 62.5–100% ใน `layout.tsx`) แทน serif
+- โลโก้: โต๊ะประชุมมองจากด้านบน ที่นั่งประธานเป็นสีขาวบนแผ่นอำพัน (SVG)
+- เมนู: แท็บมีเส้นแบ่งในแถบสีถ่าน; ปุ่มหลัก: แผ่นสีถ่านมีขอบซ้ายอำพัน (motion slip)
+- หัวข้อ section: เลขวาระเป็นชิปสีถ่านขอบล่างอำพัน, h2 แบบแคบตัวหนามีแถบอำพันด้านบน
+- EXHIBIT A: บอร์ดอยู่บนสุด รับรายงานจาก three lines of oversight (OPERATE / OVERSEE / ASSURE) ที่ป้อน control register ซึ่งแสดง scope เป็นชิป; ตกแต่งอย่างเดียว (`aria-hidden`) จอแคบซ่อนตัวอักษรใน SVG เพราะจะเล็กกว่า 12px
+- OG card ยังใช้สีเดิมจาก `lib/site.ts` (ไม่ได้แก้ copy/metadata)
