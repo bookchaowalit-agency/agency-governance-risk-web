@@ -16,7 +16,7 @@ Board, CEO, CRO และ compliance lead: a visitor who wants to see what the f
 ## What works today
 
 1. `/` shows the promise, the problem, the offer and its scope (GRC, Privacy, AI governance, Regulatory readiness) and a plain readiness
-   note ("เตรียมไว้ใน portfolio").
+   note ("กำลังเตรียมเปิดให้บริการ").
 2. `/services/ai-governance-readiness-review/` lists the workflow (4 steps), deliverables (4),
    evidence boundary (3) and readiness gate, with Service and BreadcrumbList JSON-LD.
 3. Builds are noindex with `Disallow: /` unless `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_SITE_INDEXABLE=true` are
