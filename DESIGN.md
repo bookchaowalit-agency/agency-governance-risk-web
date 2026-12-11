@@ -42,3 +42,12 @@ Vendored `app/design-floor/tokens.css` (header `css-vars` 1.0.0, แก้ไม
 Dark mode: ไม่มี (visual world นี้มีธีมเดียว) Waivers: ไม่มี
 
 Display heading เลิกใช้ tracking ติดลบกับข้อความไทยแล้ว และลดขนาดลงราว 7% เพื่อให้ความยาวบรรทัดใกล้ของเดิม
+
+## Page structure
+
+หน้าแรกเป็น board paper (`app/page.tsx`, สไตล์ใน `app/structure.css`)
+
+- คอลัมน์ซ้าย: AGENDA (สารบัญ ลิงก์ไปวาระ 1–5 รวม `#offer` `#flow` `#readiness`), sticky บนจอกว้าง; จอแคบอยู่ใต้หัวเอกสาร
+- หัวเอกสาร: `BOARD PAPER / REV`, promise (h1), thesis, ตาราง particulars สำหรับใคร / เริ่มจาก / สถานะ, CTA และลิงก์ service page
+- วาระมีเลขใหญ่และเส้นขอบซ้าย: 1 problem, 2 offer (`#offer`: offerDetail, artifact เป็น `EXHIBIT A`, asset และ fit เป็นหมายเหตุ), 3 scope เป็น `RESOLUTION 3.1–3.4`, 4 FlowDiagram (`#flow`), 5 readiness (`#readiness`)
+- Footer แบบปิดรายงานการประชุม: เส้นคู่ `END OF PAPER` แล้ว footer เดิม
