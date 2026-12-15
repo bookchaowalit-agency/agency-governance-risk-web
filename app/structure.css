@@ -5,7 +5,8 @@
  * Only home-page classes live here; the service pages keep globals.css.
  */
 
-.paper-shell { --paper-pad: clamp(18px, 5vw, 76px); }
+/* clip, not the shell's hidden: hidden makes the shell a scroll container and the sticky agenda would never stick. */
+.paper-shell { --paper-pad: clamp(18px, 5vw, 76px); overflow: clip; }
 .paper-header { border-bottom: 3px double var(--ink); }
 
 .paper-main { display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); grid-template-areas: "agenda title" "agenda items"; gap: 0 clamp(32px, 5vw, 80px); width: min(100%, 1480px); margin: 0 auto; padding: 0 var(--paper-pad); }
@@ -62,6 +63,10 @@
 .paper-items .flow-section { display: grid; gap: 0 20px; padding: clamp(40px, 5vw, 64px) 0; border-bottom: 1px solid var(--line); }
 .paper-items .flow-section h2 { max-width: 820px; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.35; }
 .paper-items .flow-section .fd { margin-top: 18px; }
+/* The diagram stacks its nodes when its own box is under 600px, which beside the agenda happens on
+   screens far wider than that: give the stacked layout its tall figure by the box, not the viewport. */
+.paper-items .flow-section > div { container-type: inline-size; }
+@container (width < 600px) { .paper-shell .flow-section .fd-fig { height: 520px; } }
 .paper-readiness { border-bottom: 0; }
 .paper-readiness .readiness-note { margin-top: 24px; }
 
