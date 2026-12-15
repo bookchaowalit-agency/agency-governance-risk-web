@@ -8,7 +8,6 @@ import './app-theme.css';
 import './globals.css';
 import './ux-floor.css';
 import './structure.css';
-import './identity.css';
 
 const notoSansThai = localFont({
   src: [
@@ -19,8 +18,6 @@ const notoSansThai = localFont({
   ],
   variable: '--font-sans-thai',
   display: 'swap',
-  // The variable file keeps its width axis: headings use a semi-condensed cut (identity.css).
-  declarations: [{ prop: 'font-stretch', value: '62.5% 100%' }],
 });
 
 const notoSerifThai = localFont({
