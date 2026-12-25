@@ -143,7 +143,7 @@ a { color: inherit; }
   .story-section h2, .offer-intro h2, .readiness-section h2 { font-size: clamp(37px, 12vw, 62px); }
   .register-row { grid-template-columns: 1fr; gap: 13px; }
   .site-footer { align-items: flex-start; flex-direction: column; gap: 10px; }
-  .boardpaper-row { grid-template-columns: 27px 1fr; }.boardpaper-row i { display: none; }
+  .boardpaper-row, .paper-exhibit .boardpaper-row { grid-template-columns: 27px minmax(0, 1fr); padding: 8px 0; }.boardpaper-row i { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
