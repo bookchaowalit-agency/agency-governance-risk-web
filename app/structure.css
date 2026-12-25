@@ -57,7 +57,7 @@
 .paper-resolutions li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px dotted var(--muted); }
 .paper-resolutions li:first-child { border-top: 1px solid var(--ink); }
 .paper-resolutions li > span { color: var(--muted); font-family: var(--mono); font-size: 12px; letter-spacing: .08em; }
-.paper-resolutions strong { font-family: var(--serif); font-size: clamp(19px, 1.8vw, 23px); font-weight: 600; line-height: 1.5; }
+.paper-resolutions strong { font-family: var(--serif); font-size: clamp(19px, 1.8vw, 23px); font-weight: 600; line-height: 1.6; }
 
 /* Flow and readiness reuse the item grid. */
 .paper-items .flow-section { display: grid; gap: 0 20px; padding: clamp(40px, 5vw, 64px) 0; border-bottom: 1px solid var(--line); }
