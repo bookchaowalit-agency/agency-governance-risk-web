@@ -9,7 +9,7 @@ import { FlowDiagram } from '@bookchaowalit/ui-flow-diagram';
 import '@bookchaowalit/ui-flow-diagram/styles.css';
 
 function Artifact() {
-  const labels = site.scope.slice(0, 4);
+  const labels = site.scopeLabels.slice(0, 4);
 
   switch (site.design.motif as string) {
     case 'editorial':
@@ -19,7 +19,7 @@ function Artifact() {
     case 'blueprint':
       return <div className="artifact artifact-blueprint" aria-hidden="true"><span className="blueprint-axis blueprint-axis-x" /><span className="blueprint-axis blueprint-axis-y" /><span className="blueprint-node node-a" /><span className="blueprint-node node-b" /><span className="blueprint-node node-c" /><span className="blueprint-label label-a">ฐานเดิม</span><span className="blueprint-label label-b">ต้นแบบ</span><span className="blueprint-label label-c">ตรวจรับ</span><strong>ONE WORKFLOW</strong><small>baseline → prototype → acceptance</small></div>;
     case 'boardpaper':
-      return <div className="artifact artifact-boardpaper" aria-hidden="true"><div className="boardpaper-head"><strong>CONTROL REGISTER</strong><span>REV / 01</span></div>{labels.map((label, index) => <div className="boardpaper-row" key={label}><span>0{index + 1}</span><strong>{label}</strong><i>owner / evidence</i></div>)}</div>;
+      return <div className="artifact artifact-boardpaper" aria-hidden="true"><div className="boardpaper-head"><strong>ทะเบียนควบคุม</strong><span>REV / 01</span></div>{labels.map((label, index) => <div className="boardpaper-row" key={label}><span>0{index + 1}</span><strong>{label}</strong><i>ผู้ดูแล / หลักฐาน</i></div>)}</div>;
     case 'dealroom':
       return <div className="artifact artifact-dealroom" aria-hidden="true"><div className="dealroom-ticker"><strong>FACT</strong><span>ASSUMPTION</span><em>GAP</em></div><div className="dealroom-bars"><i><b>ข้อเท็จจริง</b></i><i><b>สมมติฐาน</b></i><i><b>ช่องว่าง</b></i></div><small>DILIGENCE / TRACEABLE</small></div>;
     case 'fieldmanual':
@@ -54,11 +54,11 @@ export default function HomePage() {
   const servicePath = `/services/${pseoService.slug}`;
   const paperNo = String(site.number).padStart(2, '0');
   const agenda = [
-    { href: '#paper-problem', label: 'โจทย์ที่ต้องทำให้เห็นชัด' },
+    { href: '#paper-problem', label: 'โจทย์ของคุณ' },
     { href: '#offer', label: site.offer },
-    { href: '#paper-resolutions', label: 'ขอบเขตตั้งต้น' },
-    { href: '#flow', label: 'ขั้นตอนทำงาน' },
-    { href: '#readiness', label: 'สถานะที่พูดได้ตรง ๆ' },
+    { href: '#paper-resolutions', label: 'เรื่องที่ครอบคลุม' },
+    { href: '#flow', label: 'เริ่มอย่างไร' },
+    { href: '#readiness', label: 'ตอนนี้เปิดรับงานหรือยัง' },
   ];
 
   return (
@@ -77,8 +77,8 @@ export default function HomePage() {
           <h1><LangText text={site.promise} /></h1>
           <p className="paper-thesis"><LangText text={site.design.thesis} /></p>
           <dl className="paper-particulars">
-            <div><dt>สำหรับใคร</dt><dd>{site.buyer}</dd></div>
-            <div><dt>เริ่มจาก</dt><dd>{site.offer}</dd></div>
+            <div><dt>สำหรับใคร</dt><dd><LangText text={site.buyer} /></dd></div>
+            <div><dt>เริ่มจาก</dt><dd><LangText text={site.offer} /></dd></div>
             <div><dt>สถานะ</dt><dd>{readiness.label}</dd></div>
           </dl>
           <div className="hero-actions">
@@ -86,8 +86,8 @@ export default function HomePage() {
             {locked ? <span className="status-badge">ยังไม่เปิดรับงาน</span> : null}
           </div>
           {/* No portfolio link here: agenda item 5 holds the page's one link to it (pSEO plan). */}
-          {locked ? <p className="locked-note">{site.fit}</p> : null}
-          <Link className="pseo-home-link" href={servicePath}>ดู service page <span aria-hidden="true">↗</span></Link>
+          {locked ? <p className="locked-note"><LangText text={site.fit} /></p> : null}
+          <Link className="pseo-home-link" href={servicePath}>ดูรายละเอียดบริการ <span aria-hidden="true">↗</span></Link>
         </div>
 
         <aside className="paper-agenda" aria-labelledby="paper-agenda-title">
@@ -103,24 +103,24 @@ export default function HomePage() {
           <section className="paper-item" aria-labelledby="paper-problem">
             <span className="paper-no" aria-hidden="true">1</span>
             <div>
-              <h2 id="paper-problem">โจทย์ที่ต้องทำให้เห็นชัด</h2>
-              <p className="paper-lede">{site.problem}</p>
+              <h2 id="paper-problem">โจทย์ของคุณ</h2>
+              <p className="paper-lede"><LangText text={site.problem} /></p>
             </div>
           </section>
 
           <section id="offer" className="paper-item" aria-labelledby="paper-offer">
             <span className="paper-no" aria-hidden="true">2</span>
             <div>
-              <h2 id="paper-offer">{site.offer}</h2>
-              <p className="paper-body">{site.offerDetail}</p>
+              <h2 id="paper-offer"><LangText text={site.offer} /></h2>
+              <p className="paper-body"><LangText text={site.offerDetail} /></p>
               <figure className="paper-exhibit">
                 <span className="paper-exhibit-tag" lang="en">EXHIBIT A</span>
                 <Artifact />
-                <figcaption className="artifact-caption" lang="en">{site.design.artifactCaption}</figcaption>
+                <figcaption className="artifact-caption"><LangText text={site.design.artifactCaption} /></figcaption>
               </figure>
               <dl className="paper-notes">
-                <div><dt>สิ่งที่ต้อง build</dt><dd>{site.asset}</dd></div>
-                <div><dt>fit ตอนนี้</dt><dd>{site.fit}</dd></div>
+                <div><dt>สิ่งที่จะได้</dt><dd><LangText text={pseoService.deliverables.join(' · ')} /></dd></div>
+                <div><dt>ตอนนี้</dt><dd><LangText text={site.fit} /></dd></div>
               </dl>
             </div>
           </section>
@@ -128,9 +128,9 @@ export default function HomePage() {
           <section className="paper-item" aria-labelledby="paper-resolutions">
             <span className="paper-no" aria-hidden="true">3</span>
             <div>
-              <h2 id="paper-resolutions">ขอบเขตตั้งต้น</h2>
+              <h2 id="paper-resolutions">เรื่องที่ครอบคลุม</h2>
               <ol className="paper-resolutions">
-                {site.scope.map((item, index) => <li key={item}><span lang="en">RESOLUTION 3.{index + 1}</span><strong><LangText text={item} /></strong></li>)}
+                {site.scopeLabels.map((item, index) => <li key={item}><span lang="en">RESOLUTION 3.{index + 1}</span><strong><LangText text={item} /></strong></li>)}
               </ol>
             </div>
           </section>
@@ -138,7 +138,7 @@ export default function HomePage() {
           <section id="flow" className="paper-item flow-section" aria-labelledby="flow-title">
             <span className="paper-no" aria-hidden="true">4</span>
             <div>
-              <h2 id="flow-title">ขั้นตอนทำงาน</h2>
+              <h2 id="flow-title">เริ่มอย่างไร</h2>
               <FlowDiagram spec={serviceFlow} ariaLabel={`${site.offer}: ${pseoService.workflow.join(' → ')}`} />
             </div>
           </section>
@@ -146,7 +146,7 @@ export default function HomePage() {
           <section id="readiness" className="paper-item paper-readiness" aria-labelledby="paper-readiness">
             <span className="paper-no" aria-hidden="true">5</span>
             <div>
-              <h2 id="paper-readiness">สถานะที่พูดได้ตรง ๆ</h2>
+              <h2 id="paper-readiness">ตอนนี้เปิดรับงานหรือยัง</h2>
               <p className="paper-body">หน้านี้เป็นตัวอย่างแนวคิดบริการ ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า</p>
               <div className="readiness-note">
                 <strong>{readiness.label}</strong>
@@ -161,7 +161,7 @@ export default function HomePage() {
 
       <footer className="site-footer paper-footer">
         <p className="paper-minutes" lang="en" aria-hidden="true"><span>END OF PAPER {paperNo}</span><span>REV 01</span></p>
-        <span>SE / {site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks />
+        <span>{site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks />
       </footer>
     </div>
   );
