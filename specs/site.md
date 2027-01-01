@@ -95,6 +95,14 @@ tests already hold; it adds no new promise. A named test checks the main part of
 - **Checked by:**
   - `tests/ux-floor.test.tsx`: "draws the focus ring at 3:1 or more on the page background"
 
+### AC-12 Small screens
+
+- **Given / when:** A visitor opens `/` on a screen 360 px wide or wider.
+- **Then:** Up to 650 px each row of the sample control register is a card with a label beside each value; above that it is a table. Screen readers get the same table at every width. The word หลักฐาน in the main heading stays on one line, and the page does not scroll sideways.
+- **Checked by:**
+  - `tests/home.test.tsx`: "labels every value of the control register and keeps its table roles"
+  - `e2e/site.e2e.ts`: "at 360px the control register is readable and the heading keeps หลักฐาน whole" (and the same at 390, 768, 1024 and 1280 px)
+
 ## Done when
 
 1. `npm run lint`, `npm run typecheck`, `npm test` and `npm run check` pass, and so does CI on the pull request.

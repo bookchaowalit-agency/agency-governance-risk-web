@@ -83,3 +83,69 @@ test("search engines are kept out: robots disallows all, the sitemap lists no pa
   await open(page);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 });
+
+for (const width of [360, 390, 768, 1024, 1280]) {
+  test(`at ${width}px the control register is readable and the heading keeps หลักฐาน whole`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await open(page);
+    await page.evaluate(() => document.fonts.ready);
+
+    // Measures the word wherever it sits in the heading, so the test does not depend on the markup.
+    const wordLines = await page.getByRole("heading", { level: 1 }).evaluate((heading) => {
+      const word = "หลักฐาน";
+      const spots: { node: Node; offset: number }[] = [];
+      const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode())
+        for (let offset = 0; offset < walker.currentNode.textContent!.length; offset++)
+          spots.push({ node: walker.currentNode, offset });
+      const start = heading.textContent!.indexOf(word);
+      if (start < 0) return 0;
+      const last = spots[start + word.length - 1];
+      const range = document.createRange();
+      range.setStart(spots[start].node, spots[start].offset);
+      range.setEnd(last.node, last.offset + 1);
+      return new Set([...range.getClientRects()].map((rect) => Math.round(rect.top))).size;
+    });
+    expect(wordLines).toBe(1);
+
+    const over = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(over).toBeLessThanOrEqual(0);
+
+    // A screen reader gets the same table at every width.
+    const register = page.getByRole("table", { name: "ทะเบียนควบคุม" });
+    await expect(register.getByRole("columnheader")).toHaveText(["ข้อที่", "เรื่อง", "ต้องระบุ"]);
+    await expect(register.getByRole("row")).toHaveCount(5);
+    await expect(register.getByRole("rowheader")).toHaveCount(4);
+    await expect(register.getByRole("cell")).toHaveCount(8);
+
+    const stacked = width <= 650;
+    for (const row of await register.locator(".boardpaper-row").all()) {
+      const labels = row.locator(".boardpaper-label");
+      await expect(labels).toHaveCount(3);
+      for (const label of await labels.all()) await expect(label).toBeVisible({ visible: stacked });
+      const texts = await row.evaluate((element) => {
+        const frame = element.getBoundingClientRect();
+        return [...element.children].map((cell) => {
+          const range = document.createRange();
+          range.selectNodeContents(cell);
+          const { top, bottom, left, right } = range.getBoundingClientRect();
+          const inside =
+            left >= frame.left && right <= frame.right && top >= frame.top && bottom <= frame.bottom;
+          return { top, bottom, left, right, inside };
+        });
+      });
+      // Cards stack their values, the table keeps them side by side; neither cuts or overlaps text.
+      texts.forEach((text, index) => {
+        expect(text.inside).toBe(true);
+        if (index === 0) return;
+        const previous = texts[index - 1];
+        if (stacked) expect(text.top).toBeGreaterThanOrEqual(previous.bottom);
+        else expect(text.left).toBeGreaterThanOrEqual(previous.right);
+      });
+    }
+  });
+}

@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import Link from 'next/link';
 import { pseoService } from '@/lib/pseo';
 import { LangText } from '@/components/lang-text';
@@ -7,6 +8,21 @@ import { site } from '@/lib/site';
 import { serviceFlow } from '@/lib/service-flow';
 import { FlowDiagram } from '@bookchaowalit/ui-flow-diagram';
 import '@bookchaowalit/ui-flow-diagram/styles.css';
+
+const registerColumns = ['ข้อที่', 'เรื่อง', 'ต้องระบุ'] as const;
+
+function RegisterLabel({ column }: Readonly<{ column: 0 | 1 | 2 }>) {
+  return <b className="boardpaper-label" aria-hidden="true">{registerColumns[column]}</b>;
+}
+
+// A browser may break a line inside this word when the heading is tight; the span keeps it on one line.
+const wholeWord = 'หลักฐาน';
+
+function PromiseText() {
+  return site.promise.split(wholeWord).map((part, index) => (
+    <Fragment key={index}>{index > 0 ? <span className="whole-word">{wholeWord}</span> : null}<LangText text={part} /></Fragment>
+  ));
+}
 
 function Artifact() {
   const labels = site.scopeLabels.slice(0, 4);
@@ -19,7 +35,23 @@ function Artifact() {
     case 'blueprint':
       return <div className="artifact artifact-blueprint" aria-hidden="true"><span className="blueprint-axis blueprint-axis-x" /><span className="blueprint-axis blueprint-axis-y" /><span className="blueprint-node node-a" /><span className="blueprint-node node-b" /><span className="blueprint-node node-c" /><span className="blueprint-label label-a">ฐานเดิม</span><span className="blueprint-label label-b">ต้นแบบ</span><span className="blueprint-label label-c">ตรวจรับ</span><strong>ONE WORKFLOW</strong><small>baseline → prototype → acceptance</small></div>;
     case 'boardpaper':
-      return <div className="artifact artifact-boardpaper" aria-hidden="true"><div className="boardpaper-head"><strong>ทะเบียนควบคุม</strong><span>REV / 01</span></div>{labels.map((label, index) => <div className="boardpaper-row" key={label}><span>0{index + 1}</span><strong>{label}</strong><i>ผู้ดูแล / หลักฐาน</i></div>)}</div>;
+      // Explicit ARIA roles: the grid and card layouts must not change what a screen reader gets. The header row is
+      // for screen readers; the same words sit in each cell as visible labels when the rows become cards.
+      return (
+        <div className="artifact artifact-boardpaper">
+          <div className="boardpaper-head"><strong id="register-title">ทะเบียนควบคุม</strong><span aria-hidden="true">REV / 01</span></div>
+          <div role="table" aria-labelledby="register-title">
+            <div className="boardpaper-columns" role="row">{registerColumns.map((column) => <span role="columnheader" key={column}>{column}</span>)}</div>
+            {labels.map((label, index) => (
+              <div className="boardpaper-row" role="row" key={label}>
+                <span role="cell"><RegisterLabel column={0} />0{index + 1}</span>
+                <strong role="rowheader"><RegisterLabel column={1} />{label}</strong>
+                <i role="cell"><RegisterLabel column={2} />ผู้ดูแล / หลักฐาน</i>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
     case 'dealroom':
       return <div className="artifact artifact-dealroom" aria-hidden="true"><div className="dealroom-ticker"><strong>FACT</strong><span>ASSUMPTION</span><em>GAP</em></div><div className="dealroom-bars"><i><b>ข้อเท็จจริง</b></i><i><b>สมมติฐาน</b></i><i><b>ช่องว่าง</b></i></div><small>DILIGENCE / TRACEABLE</small></div>;
     case 'fieldmanual':
@@ -74,7 +106,7 @@ export default function HomePage() {
       <main id="main-content" className="paper-main">
         <div id="top" className="paper-title">
           <p className="paper-mark" lang="en"><span>BOARD PAPER {paperNo}</span><span>REV 01</span></p>
-          <h1><LangText text={site.promise} /></h1>
+          <h1><PromiseText /></h1>
           <p className="paper-thesis"><LangText text={site.design.thesis} /></p>
           <dl className="paper-particulars">
             <div><dt>สำหรับใคร</dt><dd><LangText text={site.buyer} /></dd></div>
