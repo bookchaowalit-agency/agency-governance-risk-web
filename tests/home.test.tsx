@@ -27,6 +27,22 @@ describe("home page", () => {
     for (const note of ["no client claims", "content-safe", "message testing", `${site.stage} / ${site.status}`, site.design.material]) expect(html).not.toContain(esc(note));
   });
 
+  it("labels every value of the control register and keeps its table roles", () => {
+    const html = renderToString(<Home />).replace(/<!-- -->/g, "");
+    const register = html.slice(html.indexOf('role="table"'), html.indexOf("<figcaption"));
+    const columns = ["ข้อที่", "เรื่อง", "ต้องระบุ"];
+    const texts = (source: string, pattern: RegExp) => [...source.matchAll(pattern)].map((match) => match[1]);
+    expect(texts(register, /role="columnheader">([^<]*)</g)).toEqual(columns);
+    const rows = register.split('class="boardpaper-row" role="row"').slice(1);
+    expect(rows).toHaveLength(site.scopeLabels.length);
+    rows.forEach((row, index) => {
+      expect(texts(row, /class="boardpaper-label" aria-hidden="true">([^<]*)</g)).toEqual(columns);
+      expect(texts(row, /role="(cell|rowheader)"/g)).toEqual(["cell", "rowheader", "cell"]);
+      expect(row).toContain(esc(site.scopeLabels[index]));
+      expect(row).toContain("ผู้ดูแล / หลักฐาน");
+    });
+  });
+
   it("links to the service page from the nav and the hero", () => {
     const html = renderToString(<Home />);
     // next/link adds the trailing slash only inside a Next build (trailingSlash: true); the export output is checked in the UI gate.
